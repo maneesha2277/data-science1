@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <style>
+        p::first-line{
+            color: red;
+            font-size: 20px;
+            font-style: italic;
+        }
+        h1::first-letter{
+            color: blue;
+            font-size: 30px;
+        }
+        p::first-letter{
+            font-size: 60px;
+            color:aqua;
+        }
+     h1::before{
+        content: "hii";
+        color: green;
+     }
+     h1::after{
+        content: "john";
+        color: red;
+     }
+     h1:hover::after{
+        content: "john";
+        color: red;
+     }
+    </style>
+   
+</head>
+
+<body>
+   <h1>Hello</h1>
+   <p>Lorem ipsum dolor sit, amet consectetur adipisicing elit. Maiores modi est, mollitia reprehenderit quasi magni enim! Laborum totam vel magni blanditiis perspiciatis corrupti est! Ratione, quam. Nemo laboriosam dolorum iusto!</p>
+
+</body>
+   
+   
+
+</html>

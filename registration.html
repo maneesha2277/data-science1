@@ -1,0 +1,204 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>register</title>
+    <link rel="stylesheet" href="registration.css">
+</head>
+<body onload="capcha()">
+
+    <div class="box">
+        <form action="login.html" target="_blank" onsubmit 
+        ="return validate()">
+            <em><h1 style="padding-left: 60px;">REGISTRATON</h1></em>
+    
+            <label for="firstname">FirstName:</label>
+            <input type="text" id="firstname"  style="margin-left: 60px;">
+            <br>
+            <br>
+            <label for="lastname">LastName:</label>
+            <input type="text" id="lastname" style="margin-left: 60px;">
+            <br>
+            <br>
+    
+            <label for="email">Email:</label>
+            <input type="email" id="email" style="margin-left: 90px;">
+            <br>
+            <br>
+    
+            <label for="phone">Phone Number:</label>
+            <input type="tel" id="phone" style="margin-left: 30px;">
+            <br>
+            <br>
+
+
+            <label for="gender">Gender:</label>
+                <label for=""><input type="radio" id="gender" name="gender" style="margin-left: 80px;">Female</label>
+                <label for=""><input type="radio" id="gender1" name="gender" style="margin-left: 30px;">Male</label>
+
+            
+          
+
+            <br>
+            <br>
+
+
+    
+            <label for="Appointment">Appointment Date:</label>
+            <input type="date" id="Appointment" style="margin-left: 10px;">
+            <br>
+            <br>
+    
+            <label for="consulting">consulting section:</label>
+            <select name="choose" id="consulting" style="margin-left: 10px;">
+                <option value="physician">physician</option>
+                <option value="Neurology">Neurology</option>
+                <option value="gynocology">gynocology</option>
+                <option value="pediatric">pediatric</option>
+                <option value="oncology">oncology</option>
+            </select>
+            <br>
+            <br>
+    
+            <label for="password" >Password:</label>
+            <input type="password" id="password" style="margin-left: 65px;">
+            <br>
+            <br>
+    
+            <label for="cpassword">Confirm Password:</label>
+            <input type="password" id="cpassword" style="margin-left: 7px;">
+            <br>
+            <br>
+    
+            <label for="address">Address:</label>
+            <input type="textarea" id="address" style="margin-left: 75px;">
+            <br>
+            <br>
+
+            <img src="../form/refresh.webp" alt="refresh"  style="width: 20px;cursor: pointer;" onclick="capcha()" >
+    <input type="text" name="" id="captcha" readonly style="background-image: url('https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTyze6NOpoEHdXvzBETh-SEMvt0QpLMiBfKD7hkrLehF6RH75Ih0jRA0yxzILSGkOeGYCY&usqp=CAU');width: 43px;height: 20px;margin-left: 20px;">
+
+    <input type="text" name="" id="checkcap" style="margin-left: 39px;" >
+    <br><br>
+            <input type="checkbox" id="terms">
+            <label for="terms">please check terms & conditions</label>
+
+            <input type="submit" value="submit" style="margin-left: 100px;margin-top: 20px;" ><br><br>
+    <br>
+    <br>
+</div>
+</form>
+            <script>
+                var captcha=document.getElementById("captcha");
+                var checkcap=document.getElementById("checkcap");
+                var checkemail=document.getElementById("email");
+                var checkphone=document.getElementById("phone");
+                var checkappointment=document.getElementById("Appointment");
+                var password=document.getElementById("password");
+                var cpassword=document.getElementById("cpassword");
+                var terms=document.getElementById("terms");
+                var firstname=document.getElementById("firstname");
+                var lastname = document.getElementById("lastname");
+                var address=document.getElementById("address");
+                var femaleRadio = document.getElementById("gender");
+                var maleRadio = document.getElementById("gender1");
+
+                var cpassword=document.getElementById("cpassword")
+                var correctmail=/^\S+@\S+\.\S+$/;
+                var correctmobile = /^[0-9]{10}$/;
+                var validdate=/^\d{4}-(0[1-9]|1[0-2])-(0[1-9]|[12][0-9]|3[01])$/;
+                
+
+                function capcha() {
+                    var alpha=['A','a','B','b','C','c','y','Y','O','P','!','@','#','T','1','2','3','9'];
+                    console.log(alpha.length);
+                    var a=alpha[Math.floor(Math.random()*alpha.length)];
+                    var b=alpha[Math.floor(Math.random()*alpha.length)];
+                    var c=alpha[Math.floor(Math.random()*alpha.length)];
+                    var d=alpha[Math.floor(Math.random()*alpha.length)];
+                    final=a+b+c+d;
+                    captcha.value=final;
+                }
+                function validate(){
+// console.log(!checkemail.value.match(correctmail));
+// console.log(checkemail.value==="");
+console.log(checkphone.value==="");
+console.log(password.value==="");
+console.log(password.value);
+console.log(cpassword.value!==password.value);
+
+                   if(lastname.value===""){
+                    alert("enter last name")
+                    return false
+                   }
+
+if(checkemail.value===""){
+                    alert("email field is empty")
+                    return false
+                   }
+                   else if(!checkemail.value.match(correctmail)){
+                        console.log(checkemail.value);
+                    alert("wrong email ");
+                    return false;
+                   } 
+                   if(checkphone.value===""){
+                    alert("Phone number can't be blank");
+                    return false;
+
+                   }else if(!checkphone.value.match(correctmobile)){
+                    alert("Invalid phone number");
+                    return false;
+                   }
+
+                   if (!femaleRadio.checked && !maleRadio.checked) {''
+        alert("Please select a gender");
+        return false;
+    }
+                    if(checkcap.value===""){
+                    alert('Captcha field is empty');
+                    return false;
+                   }
+                   else if(checkcap.value!==captcha.value){
+                    alert('Please enter correct Captcha');
+                    return false;
+                   } 
+
+                   if(checkappointment.value===""){
+                    alert("pick a date");
+                    return false;
+                   }
+
+                   if(password.value===""){
+                    alert("password is mandatory");
+                    return false;
+                   }
+
+                   if(password.value!==cpassword.value){
+
+                    alert("Password and Confirm Password doesn't match");
+                    return false;
+                   }
+                    if(address.value===""){
+                        alert("address mandatory")
+                    }
+
+                   if (!terms.checked) {
+        alert("Please check terms & conditions");
+        return false;
+    }
+
+    
+           alert("success");
+
+
+    return true;
+
+                
+                 
+
+                
+                }
+            </script>
+</body>
+</html>

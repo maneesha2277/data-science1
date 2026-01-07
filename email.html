@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+
+<body >
+    <form action="submit" name="form1">
+        <label for="email">Email</label>
+        <input type="email" name="text1" id="email"><br><br>
+          <input type="submit" name="" id="" value="submit"  onclick="validateEmail(document.form1.text1.value)">
+
+        <script>
+var show=document.getElementById("show")
+            function validateEmail(input) {
+                console.log(input);
+                
+                var mailFormat=/^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+                if(input.match(mailFormat)){
+                    document.form1.text1.focus();
+                    return true;
+                    
+                    
+                }else{
+                    alert('invalid email');
+                    document.form1.text1.focus();
+                    return false;
+                    
+                }
+                event.preventDefault()
+                
+            }
+        </script>
+    </form>
+</body>
+</html>

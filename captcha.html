@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>  
+<body onload="cap()">
+    <div style="border: 2px dotted #e31212;background-color: blanchedalmond;width: 380px;height: 180px;">
+        <label for="">enter Captcha</label>
+        <br>
+        <input type="text" name="" id="showcapta" readonly>
+        <img src="./refresh.webp" alt="refreshimage" style="width: 25px;cursor: pointer;" onclick="cap()">
+        <span>captcha not visible</span><br><br>
+        <input type="text" name="" id="ans"><br><br>
+        <button onclick="validateCap()">submit</button>
+
+        <script>
+        var showcapta=document.getElementById("showcapta");
+        var ans=document.getElementById("ans")
+            function cap() {
+                let alpha=['Q','W','E','R','T','Y','U','I','O','P','A','S','D','F','G','H','J','K','L','Z','X','C','V','B','N','M','1','2','3','4','5','6','7','8','9','0','!','@','#','$','%','^','&','*'];
+                console.log(alpha.length);
+                 var a=alpha[Math.floor(Math.random()*alpha.length)];
+                 var b=alpha[Math.floor(Math.random()*alpha.length)];
+                 var c=alpha[Math.floor(Math.random()*alpha.length)];
+                 var d=alpha[Math.floor(Math.random()*alpha.length)];
+                 console.log(a+b+c+d);
+                 showcapta.value=a+b+c+d;
+            }
+            function validateCap() {
+                console.log(ans.value);
+                if(showcapta.value===ans.value){
+                    alert("valid captcha"); 
+                }else if(ans.value===""){
+                    alert("plz enter capcha")
+
+                }
+             else {
+                    alert("wrong capta")
+                }
+                
+            }
+        </script>
+
+
+
+    </div>
+</body>
+</html>
